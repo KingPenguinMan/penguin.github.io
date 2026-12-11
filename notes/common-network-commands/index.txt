@@ -1,0 +1,92 @@
+1:"$Sreact.fragment"
+2:I[41402,["786","static/chunks/786-dbc77488b9aa957c.js","889","static/chunks/889-ec4dbfb97a5c7e29.js","187","static/chunks/187-2167614ef6b780d8.js","55","static/chunks/55-c806252c336e4a74.js","448","static/chunks/448-b7baab72bfbc3027.js","439","static/chunks/439-358545f433f6db4a.js","177","static/chunks/app/layout-d2cdbd919574dd63.js"],""]
+3:I[20237,["786","static/chunks/786-dbc77488b9aa957c.js","889","static/chunks/889-ec4dbfb97a5c7e29.js","187","static/chunks/187-2167614ef6b780d8.js","55","static/chunks/55-c806252c336e4a74.js","448","static/chunks/448-b7baab72bfbc3027.js","439","static/chunks/439-358545f433f6db4a.js","177","static/chunks/app/layout-d2cdbd919574dd63.js"],"AppearanceProvider"]
+4:I[12444,["786","static/chunks/786-dbc77488b9aa957c.js","889","static/chunks/889-ec4dbfb97a5c7e29.js","187","static/chunks/187-2167614ef6b780d8.js","55","static/chunks/55-c806252c336e4a74.js","448","static/chunks/448-b7baab72bfbc3027.js","439","static/chunks/439-358545f433f6db4a.js","177","static/chunks/app/layout-d2cdbd919574dd63.js"],"Navbar"]
+5:I[9766,[],""]
+6:I[98924,[],""]
+7:I[47414,["786","static/chunks/786-dbc77488b9aa957c.js","889","static/chunks/889-ec4dbfb97a5c7e29.js","187","static/chunks/187-2167614ef6b780d8.js","55","static/chunks/55-c806252c336e4a74.js","448","static/chunks/448-b7baab72bfbc3027.js","439","static/chunks/439-358545f433f6db4a.js","177","static/chunks/app/layout-d2cdbd919574dd63.js"],"AppearanceStudio"]
+8:I[22034,["786","static/chunks/786-dbc77488b9aa957c.js","889","static/chunks/889-ec4dbfb97a5c7e29.js","187","static/chunks/187-2167614ef6b780d8.js","55","static/chunks/55-c806252c336e4a74.js","448","static/chunks/448-b7baab72bfbc3027.js","439","static/chunks/439-358545f433f6db4a.js","177","static/chunks/app/layout-d2cdbd919574dd63.js"],"CommandPalette"]
+d:I[57150,[],""]
+:HL["/_next/static/media/586e57b3d60ee73a-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/b4d22b1bb46a35b5-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/bb3ef058b751a6ad-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/7a4eb207bb920ea8.css","style"]
+:HL["/_next/static/css/7446b7ec5abc7fd2.css","style"]
+:HL["/_next/static/css/db6a6a55fbf57172.css","style"]
+0:{"P":null,"b":"VNY0hacQ1j7bf9v2l8LF0","p":"","c":["","notes","common-network-commands",""],"i":false,"f":[[["",{"children":["notes",{"children":[["slug","common-network-commands","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/7a4eb207bb920ea8.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/7446b7ec5abc7fd2.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/db6a6a55fbf57172.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"zh-CN","suppressHydrationWarning":true,"className":"__variable_7c7bf3 __variable_c993ee __variable_4dc837","children":["$","body",null,{"className":"font-sans antialiased","children":[["$","$L2",null,{"src":"https://cloud.umami.is/script.js","data-website-id":"3a7581ad-9ac5-4ab1-b841-5d2a6fca13f1","data-domains":"128374.xyz","strategy":"afterInteractive"}],["$","$L3",null,{"children":[["$","$L4",null,{}],["$","main",null,{"className":"flex-1 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"mt-auto border-t border-[var(--card-border)] py-5","children":["$","div",null,{"className":"mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-muted","children":[["$","div",null,{"className":"flex items-center gap-2","children":[["$","span",null,{"className":"h-1.5 w-1.5 rounded-full bg-cyber-emerald"}],["$","span",null,{"children":"KingPenguinMan // EXCALIBUR"}],["$","span",null,{"className":"opacity-40","children":"|"}],["$","span",null,{"children":"SINCE 2026 · 128374.XYZ"}]]}],["$","div",null,{"className":"flex items-center gap-3","children":[["$","span",null,{"children":"SECURE CONNECTION ESTABLISHED"}],["$","span",null,{"className":"opacity-40","children":"•"}],["$","span",null,{"children":"DIGITAL GARDEN v3.2"}]]}]]}]}],["$","$L7",null,{}],["$","$L8",null,{"posts":[{"slug":"heybox-github-actions-telegram-cloudflare","sourceRelPath":"heybox-github-actions-telegram-cloudflare.md","prefix":"[教程]","title":"小黑盒每日签到","excerpt":"用 GitHub Actions 自动完成小黑盒每日签到和分享任务，配置晚间补签；需要远程操作时，再选配 Telegram Bot 与 Cloudflare Worker。","date":"2026-11-23","dateTime":"2026-11-23 12:00","readTime":"32 min read","wordCount":9948,"category":"技术教程","tags":["GitHub Actions","小黑盒","Telegram","Cloudflare"],"coverImg":"/images/heybox-guide/actions-flow.svg","isEncrypted":false,"status":"evergreen","backlinksCount":2},{"slug":"repair-fight-football-lan-mode","sourceRelPath":"repair-fight-football-lan-mode.md","prefix":"[排障]","title":"修复十年前快牙游戏《格斗足球》的局域网联机","excerpt":"记录一次旧 Android 游戏联机功能修复：保留原生 native 比赛同步逻辑，替换失效的快牙 SDK 房间发现和加入流程，让十年前的《格斗足球》重新完成局域网联机。","date":"2026-07-09","dateTime":"2026-07-09 21:20","readTime":"15 min read","wordCount":4703,"category":"bug","tags":["Android","APK","Smali","局域网联机","逆向调试"],"coverImg":"https://fastly.jsdelivr.net/gh/KingPenguinMan/image-bed/img/football-lan-fix/host-room-created.png","isEncrypted":false,"status":"evergreen","backlinksCount":2},{"slug":"thunderbird-outlook-oauth-imap-auth-failed","sourceRelPath":"Thunderbird-Outlook-OAuth-IMAP-auth-failed.md","prefix":"[排障]","title":"Thunderbird 添加 Outlook 邮箱授权成功却登录失败的完整排查与修复","excerpt":"记录一次 Outlook 邮箱在 Thunderbird 中“微软已授权，但 IMAP 身份验证失败”的完整排查过程，最终通过修正 OAuth scope 解决。","date":"2026-06-03","dateTime":"2026-06-03 21:20","readTime":"7 min read","wordCount":2043,"category":"bug","tags":["Thunderbird","Outlook","OAuth2","IMAP","Windows"],"coverImg":null,"isEncrypted":false,"status":"budding","backlinksCount":2},{"slug":"python-basic","sourceRelPath":"笔记/Python/Basic.md","prefix":"[代码]","title":"Basic","excerpt":"Python基本语法学习","date":"2026-04-08","dateTime":"2026-04-08 16:06","readTime":"1 min read","wordCount":7,"category":"python","tags":["Python"],"coverImg":null,"isEncrypted":false,"status":"seedling","backlinksCount":0},{"slug":"ping-sweeper","sourceRelPath":"笔记/ping sweeper.md","prefix":"[安全]","title":"ping sweeper","excerpt":"简单ip扫描器","date":"2026-04-08","dateTime":"2026-04-08 16:06","readTime":"1 min read","wordCount":13,"category":"kali","tags":["kali"],"coverImg":null,"isEncrypted":false,"status":"seedling","backlinksCount":2},{"slug":"common-network-commands","sourceRelPath":"笔记/Common Network Commands.md","prefix":"[安全]","title":"Common Network Commands","excerpt":"简单的网络命令","date":"2026-04-08","dateTime":"2026-04-08 16:05","readTime":"1 min read","wordCount":66,"category":"kali","tags":["kali"],"coverImg":null,"isEncrypted":false,"status":"seedling","backlinksCount":2},{"slug":"linux-basic-syntax","sourceRelPath":"笔记/linux/linux基本语法.md","prefix":"[系统]","title":"Linux基本语法","excerpt":"linux的基础命令","date":"2026-03-27","dateTime":"2026-03-27 17:14","readTime":"5 min read","wordCount":1454,"category":"linux","tags":["linux"],"coverImg":null,"isEncrypted":false,"status":"budding","backlinksCount":2},{"slug":"try-to-be-not-perfect","sourceRelPath":"Try to be not perfect.md","prefix":"[加密]","title":"Why \" Try to  be  not perfect \"？","excerpt":"Try  to be not perfect","date":"2026-03-17","dateTime":"2026-03-17 17:07","readTime":"1 min read","wordCount":245,"category":"story","tags":["杂谈"],"coverImg":"https://fastly.jsdelivr.net/gh/KingPenguinMan/image-bed/img/%E5%B0%81%E9%9D%A21.png","isEncrypted":true,"status":"budding","backlinksCount":0}],"tags":[{"name":"kali","count":2},{"name":"Android","count":1},{"name":"APK","count":1},{"name":"Cloudflare","count":1},{"name":"GitHub Actions","count":1},{"name":"IMAP","count":1},{"name":"linux","count":1},{"name":"OAuth2","count":1},{"name":"Outlook","count":1},{"name":"Python","count":1},{"name":"Smali","count":1},{"name":"Telegram","count":1},{"name":"Thunderbird","count":1},{"name":"Windows","count":1},{"name":"小黑盒","count":1},{"name":"局域网联机","count":1},{"name":"杂谈","count":1},{"name":"逆向调试","count":1}]}]]}]]}]}]]}],{"children":["notes","$L9",{"children":[["slug","common-network-commands","d"],"$La",{"children":["__PAGE__","$Lb",{},null,false]},null,false]},null,false]},null,false],"$Lc",false]],"m":"$undefined","G":["$d",[]],"s":false,"S":true}
+f:I[24431,[],"OutletBoundary"]
+11:I[15278,[],"AsyncMetadataOutlet"]
+13:I[24431,[],"ViewportBoundary"]
+15:I[24431,[],"MetadataBoundary"]
+16:"$Sreact.suspense"
+9:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+a:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+b:["$","$1","c",{"children":["$Le",null,["$","$Lf",null,{"children":["$L10",["$","$L11",null,{"promise":"$@12"}]]}]]}]
+c:["$","$1","h",{"children":[null,[["$","$L13",null,{"children":"$L14"}],["$","meta",null,{"name":"next-size-adjust","content":""}]],["$","$L15",null,{"children":["$","div",null,{"hidden":true,"children":["$","$16",null,{"fallback":null,"children":"$L17"}]}]}]]}]
+18:I[35789,["786","static/chunks/786-dbc77488b9aa957c.js","889","static/chunks/889-ec4dbfb97a5c7e29.js","187","static/chunks/187-2167614ef6b780d8.js","740","static/chunks/app/notes/%5Bslug%5D/page-3a03cf917a74b842.js"],"ImmersiveReader"]
+19:Tad5,<h3 id="sec-1" class="ex-md-h3">1. 查看本机网络信息</h3>
+
+<div class="dg-code-block" data-code="ip%20-a%20%20%20%20%23%E6%96%B0%E6%96%B9%E6%B3%95%0Aifconfig%20%23%E6%97%A7%E6%96%B9%E6%B3%95">
+  <div class="dg-code-header">
+    <div class="dg-code-dots"><span></span><span></span><span></span><span class="dg-code-lang">SHELL</span></div>
+    <button type="button" class="dg-code-copy">COPY</button>
+  </div>
+  <pre><code class="hljs language-shell">ip -a    #新方法
+ifconfig #旧方法</code></pre>
+</div>
+<h3 id="sec-2" class="ex-md-h3">2.无线连接</h3>
+
+<div class="dg-code-block" data-code="iwconfig">
+  <div class="dg-code-header">
+    <div class="dg-code-dots"><span></span><span></span><span></span><span class="dg-code-lang">SHELL</span></div>
+    <button type="button" class="dg-code-copy">COPY</button>
+  </div>
+  <pre><code class="hljs language-shell">iwconfig</code></pre>
+</div>
+<h3 id="sec-3" class="ex-md-h3">3. 地址解析协议ARP</h3>
+
+<div class="dg-code-block" data-code="ip%20n%0Aarp%20-a">
+  <div class="dg-code-header">
+    <div class="dg-code-dots"><span></span><span></span><span></span><span class="dg-code-lang">SHELL</span></div>
+    <button type="button" class="dg-code-copy">COPY</button>
+  </div>
+  <pre><code class="hljs language-shell">ip n
+arp -a</code></pre>
+</div>
+<h3 id="sec-4" class="ex-md-h3">4.路由表</h3>
+
+<div class="dg-code-block" data-code="ip%20-r">
+  <div class="dg-code-header">
+    <div class="dg-code-dots"><span></span><span></span><span></span><span class="dg-code-lang">SHELL</span></div>
+    <button type="button" class="dg-code-copy">COPY</button>
+  </div>
+  <pre><code class="hljs language-shell">ip -r</code></pre>
+</div>
+<h3 id="sec-5" class="ex-md-h3">5.检测机器在线</h3>
+
+<div class="dg-code-block" data-code="ping">
+  <div class="dg-code-header">
+    <div class="dg-code-dots"><span></span><span></span><span></span><span class="dg-code-lang">SHELL</span></div>
+    <button type="button" class="dg-code-copy">COPY</button>
+  </div>
+  <pre><code class="hljs language-shell">ping</code></pre>
+</div>
+<h2 id="sec-6" class="ex-md-h2">Starting and Stopping Service</h2>
+
+<div class="dg-code-block" data-code="sudo%20service%20apache2%20start%20%2F%20stop%0A%0Apython3%20-m%20http.server%2080%0A%0Asudo%20systemctl%20disable%20%2F%20enable%20ssh%20%23start%20a%20service%20when%20startup">
+  <div class="dg-code-header">
+    <div class="dg-code-dots"><span></span><span></span><span></span><span class="dg-code-lang">SHELL</span></div>
+    <button type="button" class="dg-code-copy">COPY</button>
+  </div>
+  <pre><code class="hljs language-shell">sudo service apache2 start / stop
+
+python3 -m http.server 80
+
+sudo systemctl disable / enable ssh #start a service when startup</code></pre>
+</div>
+e:["$","$L18",null,{"article":{"slug":"common-network-commands","sourceRelPath":"笔记/Common Network Commands.md","prefix":"[安全]","title":"Common Network Commands","excerpt":"简单的网络命令","date":"2026-04-08","dateTime":"2026-04-08 16:05","readTime":"1 min read","wordCount":66,"category":"kali","tags":"$0:f:0:1:1:props:children:1:props:children:props:children:1:props:children:4:props:posts:5:tags","coverImg":null,"isEncrypted":false,"status":"seedling","backlinksCount":2,"html":"$19","encryptedPayload":null,"outline":[{"id":"sec-1","text":"1. 查看本机网络信息","level":3},{"id":"sec-2","text":"2.无线连接","level":3},{"id":"sec-3","text":"3. 地址解析协议ARP","level":3},{"id":"sec-4","text":"4.路由表","level":3},{"id":"sec-5","text":"5.检测机器在线","level":3},{"id":"sec-6","text":"Starting and Stopping Service","level":2}],"backlinks":[{"slug":"ping-sweeper","title":"ping sweeper","context":"共享标签：#kali","sharedTags":["kali"]},{"slug":"linux-basic-syntax","title":"Linux基本语法","context":"关联技术域「linux ↔ kali」","sharedTags":[]}],"downloads":[]}}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+10:null
+1a:I[80622,[],"IconMark"]
+12:{"metadata":[["$","title","0",{"children":"PenguinMan // DIGITAL GARDEN"}],["$","meta","1",{"name":"description","content":"KingPenguinMan 的个人数字花园，记录技术学习、网络安全笔记、逆向排障与生活思考。"}],["$","link","2",{"rel":"icon","href":"https://fastly.jsdelivr.net/gh/KingPenguinMan/image-bed/img/%E7%BD%91%E7%AB%99logo.png"}],["$","link","3",{"rel":"apple-touch-icon","href":"https://fastly.jsdelivr.net/gh/KingPenguinMan/image-bed/img/%E7%BD%91%E7%AB%99logo.png"}],["$","$L1a","4",{}]],"error":null,"digest":"$undefined"}
+17:"$12:metadata"
