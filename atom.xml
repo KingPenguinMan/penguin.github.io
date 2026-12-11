@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>PenguinMan // DIGITAL GARDEN</title>
+  <subtitle>Try to be not perfect</subtitle>
+  <link href="https://128374.xyz/atom.xml" rel="self"/>
+  <link href="https://128374.xyz/"/>
+  <updated>2026-12-11T09:54:49.900Z</updated>
+  <id>https://128374.xyz/</id>
+  <author><name>KingPenguinMan</name></author>
+  <entry>
+    <title>Common Network Commands</title>
+    <link href="https://128374.xyz/notes/common-network-commands/"/>
+    <id>https://128374.xyz/notes/common-network-commands/</id>
+    <updated>2026-12-11T09:54:49.900Z</updated>
+    <summary>简单的网络命令</summary>
+  </entry>
+  <entry>
+    <title>Basic</title>
+    <link href="https://128374.xyz/notes/python-basic/"/>
+    <id>https://128374.xyz/notes/python-basic/</id>
+    <updated>2026-12-11T09:54:49.900Z</updated>
+    <summary>Python基本语法学习</summary>
+  </entry>
+  <entry>
+    <title>Linux基本语法</title>
+    <link href="https://128374.xyz/notes/linux-basic-syntax/"/>
+    <id>https://128374.xyz/notes/linux-basic-syntax/</id>
+    <updated>2026-12-11T09:54:49.900Z</updated>
+    <summary>linux的基础命令</summary>
+  </entry>
+  <entry>
+    <title>ping sweeper</title>
+    <link href="https://128374.xyz/notes/ping-sweeper/"/>
+    <id>https://128374.xyz/notes/ping-sweeper/</id>
+    <updated>2026-12-11T09:54:49.900Z</updated>
+    <summary>简单ip扫描器</summary>
+  </entry>
+  <entry>
+    <title>小黑盒每日签到</title>
+    <link href="https://128374.xyz/notes/heybox-github-actions-telegram-cloudflare/"/>
+    <id>https://128374.xyz/notes/heybox-github-actions-telegram-cloudflare/</id>
+    <updated>2026-12-11T09:54:49.899Z</updated>
+    <summary>用 GitHub Actions 自动完成小黑盒每日签到和分享任务，配置晚间补签；需要远程操作时，再选配 Telegram Bot 与 Cloudflare Worker。</summary>
+  </entry>
+  <entry>
+    <title>修复十年前快牙游戏《格斗足球》的局域网联机</title>
+    <link href="https://128374.xyz/notes/repair-fight-football-lan-mode/"/>
+    <id>https://128374.xyz/notes/repair-fight-football-lan-mode/</id>
+    <updated>2026-12-11T09:54:49.899Z</updated>
+    <summary>记录一次旧 Android 游戏联机功能修复：保留原生 native 比赛同步逻辑，替换失效的快牙 SDK 房间发现和加入流程，让十年前的《格斗足球》重新完成局域网联机。</summary>
+  </entry>
+  <entry>
+    <title>Thunderbird 添加 Outlook 邮箱授权成功却登录失败的完整排查与修复</title>
+    <link href="https://128374.xyz/notes/thunderbird-outlook-oauth-imap-auth-failed/"/>
+    <id>https://128374.xyz/notes/thunderbird-outlook-oauth-imap-auth-failed/</id>
+    <updated>2026-12-11T09:54:49.898Z</updated>
+    <summary>记录一次 Outlook 邮箱在 Thunderbird 中“微软已授权，但 IMAP 身份验证失败”的完整排查过程，最终通过修正 OAuth scope 解决。</summary>
+  </entry>
+  <entry>
+    <title>Why &quot; Try to  be  not perfect &quot;？</title>
+    <link href="https://128374.xyz/notes/try-to-be-not-perfect/"/>
+    <id>https://128374.xyz/notes/try-to-be-not-perfect/</id>
+    <updated>2026-12-11T09:54:49.898Z</updated>
+    <summary>Try  to be not perfect</summary>
+  </entry>
+</feed>
