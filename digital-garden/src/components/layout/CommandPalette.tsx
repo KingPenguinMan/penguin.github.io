@@ -12,11 +12,10 @@ import {
   Lock,
   Palette,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useAppearance } from '@/components/providers/AppearanceProvider';
-import { CASUAL_THOUGHTS, NAV_ITEMS } from '@/data/mock-garden';
+import { NAV_ITEMS, SITE_CONFIG } from '@/lib/site-config';
 import type { RealPostSummary } from '@/lib/posts';
 
 interface CommandPaletteProps {
@@ -71,7 +70,7 @@ export function CommandPalette({ posts, tags }: CommandPaletteProps) {
                 <Search className="h-4 w-4 text-cyber-cyan shrink-0" />
                 <Command.Input
                   autoFocus
-                  placeholder="搜索真实文章、技术笔记、标签或页面路由..."
+                  placeholder="搜索全部真实文章、分类、标签或页面路由..."
                   className="w-full bg-transparent text-sm text-ink placeholder:text-muted/70 focus:outline-none"
                 />
                 <button
@@ -122,26 +121,6 @@ export function CommandPalette({ posts, tags }: CommandPaletteProps) {
                 </Command.Group>
 
                 <Command.Group
-                  heading="灵感碎片 // THOUGHTS"
-                  className="[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted"
-                >
-                  {CASUAL_THOUGHTS.slice(0, 3).map((t) => (
-                    <Command.Item
-                      key={t.id}
-                      value={`${t.content} ${t.tags.join(' ')} ${t.mood}`}
-                      onSelect={() => navigate('/thoughts')}
-                      className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm text-ink cursor-pointer transition-colors aria-selected:bg-cyber-purple/15 aria-selected:text-cyber-purple"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyber-purple" />
-                        <span className="truncate text-xs">{t.content}</span>
-                      </div>
-                      <span className="shrink-0 font-mono text-[10px] text-muted">{t.timestamp}</span>
-                    </Command.Item>
-                  ))}
-                </Command.Group>
-
-                <Command.Group
                   heading="页面导航 // ROUTES"
                   className="[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted"
                 >
@@ -177,11 +156,11 @@ export function CommandPalette({ posts, tags }: CommandPaletteProps) {
                 </Command.Group>
 
                 <Command.Group
-                  heading="热门标签 // TAGS"
+                  heading={`全部标签 // TAGS (${tags.length})`}
                   className="[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted"
                 >
                   <div className="flex flex-wrap gap-1.5 px-2.5 py-1">
-                    {tags.slice(0, 12).map((tag) => (
+                    {tags.map((tag) => (
                       <Command.Item
                         key={tag.name}
                         value={`#${tag.name}`}
@@ -198,7 +177,9 @@ export function CommandPalette({ posts, tags }: CommandPaletteProps) {
 
               <div className="flex items-center justify-between border-t border-[var(--card-border)] px-4 py-2 font-mono text-[10px] text-muted">
                 <span>↑↓ 选择 · ↵ 打开 · ESC 关闭</span>
-                <span className="text-cyber-cyan">PENGUINMAN // 128374.XYZ</span>
+                <span className="text-cyber-cyan">
+                  {SITE_CONFIG.title.toUpperCase()} // {SITE_CONFIG.domain.toUpperCase()}
+                </span>
               </div>
             </Command>
           </motion.div>

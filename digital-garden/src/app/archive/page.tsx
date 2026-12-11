@@ -1,5 +1,23 @@
-import { MediaArchive } from '@/components/archive/MediaArchive';
+import { ChronoArchive } from '@/components/archive/ChronoArchive';
+import {
+  getAllRealPosts,
+  getRealCategoriesWithCounts,
+  getRealDownloads,
+  getRealMonthlyArchiveStats,
+} from '@/lib/posts';
 
 export default function ArchivePage() {
-  return <MediaArchive />;
+  const posts = getAllRealPosts();
+  const categories = getRealCategoriesWithCounts();
+  const monthlyStats = getRealMonthlyArchiveStats();
+  const downloads = getRealDownloads();
+
+  return (
+    <ChronoArchive
+      posts={posts}
+      categories={categories}
+      monthlyStats={monthlyStats}
+      downloads={downloads}
+    />
+  );
 }

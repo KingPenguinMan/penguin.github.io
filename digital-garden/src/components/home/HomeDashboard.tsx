@@ -7,17 +7,17 @@ import {
   ArrowUpRight,
   Clock,
   Cpu,
+  Download,
+  FolderOpen,
   GitBranch,
   Hash,
   Link2,
   Lock,
   RefreshCw,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
-import { CASUAL_THOUGHTS } from '@/data/mock-garden';
-import type { RealHeatmapDay, RealPostSummary } from '@/lib/posts';
+import type { RealDownloadFile, RealHeatmapDay, RealPostSummary } from '@/lib/posts';
 import { useAppearance } from '@/components/providers/AppearanceProvider';
 import { GrowthHeatmap } from '@/components/home/GrowthHeatmap';
 import { cn } from '@/lib/utils';
@@ -25,6 +25,8 @@ import { cn } from '@/lib/utils';
 interface HomeDashboardProps {
   posts: RealPostSummary[];
   tags: { name: string; count: number }[];
+  categories: { name: string; count: number; totalWords: number }[];
+  downloads: RealDownloadFile[];
   heatmap: RealHeatmapDay[];
   stats: {
     notesCount: number;
@@ -32,7 +34,8 @@ interface HomeDashboardProps {
     totalBacklinks: number;
     categoriesCount: number;
     tagsCount: number;
-    activeDays: number;
+    downloadsCount: number;
+    encryptedCount: number;
   };
 }
 
@@ -45,21 +48,28 @@ const ACCENT_MAP = {
 
 const STATUS_DOT = {
   evergreen: { label: '深度长文', color: 'bg-cyber-emerald text-cyber-emerald' },
-  budding: { label: '生长中', color: 'bg-cyber-cyan text-cyber-cyan' },
-  seedling: { label: '笔记', color: 'bg-cyber-amber text-cyber-amber' },
+  budding: { label: '笔记', color: 'bg-cyber-cyan text-cyber-cyan' },
+  seedling: { label: '速记', color: 'bg-cyber-amber text-cyber-amber' },
 };
 
-export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProps) {
+export function HomeDashboard({
+  posts,
+  tags,
+  categories,
+  downloads,
+  heatmap,
+  stats,
+}: HomeDashboardProps) {
   const { setCommandOpen } = useAppearance();
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [selectedFilter, setSelectedFilter] = useState<string | null>(null);
 
   const telemetryCards = [
     {
       key: 'notes',
-      label: 'Notes',
-      zh: '真实文章',
+      label: 'Posts',
+      zh: '全部文章',
       value: String(stats.notesCount),
-      delta: `${stats.categoriesCount} 分类`,
+      delta: `${stats.encryptedCount} 加密`,
       accent: 'cyan' as const,
     },
     {
@@ -73,32 +83,32 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
     {
       key: 'tags',
       label: 'Tags',
-      zh: '知识标签',
+      zh: '文章标签',
       value: String(stats.tagsCount),
-      delta: `${CASUAL_THOUGHTS.length} 闪念`,
+      delta: `${stats.categoriesCount} 分类`,
       accent: 'amber' as const,
     },
     {
-      key: 'activeDays',
-      label: 'Uptime',
-      zh: '持续运行',
-      value: String(stats.activeDays),
-      delta: 'DAYS',
+      key: 'downloads',
+      label: 'Files',
+      zh: '配套附件',
+      value: String(stats.downloadsCount),
+      delta: 'LOCAL',
       accent: 'emerald' as const,
     },
   ];
 
   const filteredNotes = useMemo(() => {
-    const list = selectedTag
-      ? posts.filter((n) => n.tags.includes(selectedTag) || n.category === selectedTag)
+    const list = selectedFilter
+      ? posts.filter((n) => n.tags.includes(selectedFilter) || n.category === selectedFilter)
       : posts;
     return list.slice(0, 4);
-  }, [posts, selectedTag]);
+  }, [posts, selectedFilter]);
 
   const recentSyncs = useMemo(() => posts.slice(0, 4), [posts]);
 
-  const toggleTag = (tagName: string) => {
-    setSelectedTag((prev) => (prev === tagName ? null : tagName));
+  const toggleFilter = (val: string) => {
+    setSelectedFilter((prev) => (prev === val ? null : val));
   };
 
   return (
@@ -107,7 +117,7 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
       <motion.section
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35 }}
+        transition={{ duration: 0.3 }}
         className="mx-auto max-w-3xl pt-1"
       >
         <div className="relative rounded-2xl p-[1px] bg-gradient-to-r from-cyber-cyan/55 via-cyber-purple/45 to-cyber-emerald/45 shadow-cyber-glow">
@@ -120,7 +130,7 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
               <Search className="h-4 w-4 text-cyber-cyan shrink-0 group-hover:scale-110 transition-transform" />
               <span className="truncate text-sm text-muted group-hover:text-ink transition-colors">
                 <span className="font-mono text-cyber-cyan mr-2">[Cmd + K]</span>
-                探索 PenguinMan 数字花园、技术教程与网络安全笔记...
+                检索 PenguinMan 全部 {posts.length} 篇技术教程、排障实录与安全笔记...
               </span>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 shrink-0 font-mono text-[10px] text-muted">
@@ -135,15 +145,15 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
           </button>
         </div>
 
-        {selectedTag && (
+        {selectedFilter && (
           <div className="mt-3 flex items-center justify-center gap-2 font-mono text-xs">
-            <span className="text-muted">当前主题筛选：</span>
+            <span className="text-muted">当前筛选：</span>
             <button
               type="button"
-              onClick={() => setSelectedTag(null)}
+              onClick={() => setSelectedFilter(null)}
               className="inline-flex items-center gap-1.5 rounded-full border border-cyber-cyan/45 bg-cyber-cyan/12 px-3 py-0.5 text-cyber-cyan hover:bg-cyber-cyan/20 transition-colors"
             >
-              <span>#{selectedTag}</span>
+              <span>#{selectedFilter}</span>
               <X className="h-3 w-3" />
             </button>
           </div>
@@ -152,11 +162,11 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
 
       {/* ==================== MAIN 3-COLUMN BENTO GRID ==================== */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* LEFT COLUMN: GARDEN TELEMETRY + REAL TAG CLOUD */}
+        {/* LEFT COLUMN: REAL GARDEN TELEMETRY + REAL TAG CLOUD */}
         <motion.aside
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0.05 }}
+          transition={{ duration: 0.3, delay: 0.04 }}
           className="lg:col-span-3 flex flex-col gap-5"
         >
           <div className="garden-card garden-card-hover rounded-2xl p-5 flex-1 flex flex-col justify-between gap-5">
@@ -168,7 +178,7 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
                     GARDEN TELEMETRY
                   </h2>
                 </div>
-                <span className="font-mono text-[10px] text-cyber-emerald">LIVE</span>
+                <span className="font-mono text-[10px] text-cyber-emerald">REAL DATA</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
@@ -210,19 +220,18 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
               </div>
             </div>
 
-            {/* Real Tags Cloud */}
             <div className="border-t border-[var(--card-border)] pt-4">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-1.5">
                   <Hash className="h-3.5 w-3.5 text-cyber-cyan" />
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">
-                    TAGS // 主题索引
+                    TAGS // 真实标签
                   </span>
                 </div>
-                {selectedTag && (
+                {selectedFilter && (
                   <button
                     type="button"
-                    onClick={() => setSelectedTag(null)}
+                    onClick={() => setSelectedFilter(null)}
                     className="font-mono text-[10px] text-cyber-cyan hover:underline"
                   >
                     重置
@@ -231,13 +240,13 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
               </div>
 
               <div className="flex flex-wrap gap-1.5">
-                {tags.slice(0, 12).map((tag) => {
-                  const active = selectedTag === tag.name;
+                {tags.map((tag) => {
+                  const active = selectedFilter === tag.name;
                   return (
                     <button
                       key={tag.name}
                       type="button"
-                      onClick={() => toggleTag(tag.name)}
+                      onClick={() => toggleFilter(tag.name)}
                       className={cn(
                         'inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[10px] transition-all',
                         active
@@ -257,38 +266,38 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
 
         {/* CENTER COLUMN: REAL LATEST NOTES (2x2 GRID) */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0.1 }}
+          transition={{ duration: 0.3, delay: 0.08 }}
           className="lg:col-span-6 flex flex-col"
         >
           <div className="garden-card rounded-2xl p-5 flex-1 flex flex-col">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <GitBranch className="h-4 w-4 text-cyber-cyan" />
-                <h2 className="text-sm font-semibold text-ink">最近生长笔记</h2>
+                <h2 className="text-sm font-semibold text-ink">最近更新文章</h2>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-                  / LATEST NOTES
+                  / LATEST POSTS
                 </span>
               </div>
               <Link
                 href="/notes"
                 className="inline-flex items-center gap-1 font-mono text-[11px] text-cyber-cyan hover:underline"
               >
-                <span>全部 {posts.length} 篇</span>
+                <span>查看全部 {posts.length} 篇</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
             {filteredNotes.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--card-border)] py-12 text-center">
-                <p className="font-mono text-xs text-muted">该标签下暂无近期笔记</p>
+                <p className="font-mono text-xs text-muted">该筛选条件下暂无文章</p>
                 <button
                   type="button"
-                  onClick={() => setSelectedTag(null)}
+                  onClick={() => setSelectedFilter(null)}
                   className="mt-2 font-mono text-xs text-cyber-cyan hover:underline"
                 >
-                  查看全部笔记
+                  查看全部文章
                 </button>
               </div>
             ) : (
@@ -335,14 +344,14 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
                       <div className="flex items-center justify-between gap-2 border-t border-[var(--card-border)] pt-2.5">
                         <div className="flex flex-wrap gap-1 min-w-0">
                           {[...note.tags]
-                            .sort((a, b) => (a === selectedTag ? -1 : b === selectedTag ? 1 : 0))
+                            .sort((a, b) => (a === selectedFilter ? -1 : b === selectedFilter ? 1 : 0))
                             .slice(0, 2)
                             .map((t) => (
                               <span
                                 key={t}
                                 className={cn(
                                   'rounded-md border px-1.5 py-0.5 font-mono text-[10px] truncate',
-                                  t === selectedTag
+                                  t === selectedFilter
                                     ? 'bg-cyber-cyan/20 border-cyber-cyan/50 text-cyber-cyan'
                                     : 'bg-cyber-cyan/10 border-cyber-cyan/20 text-cyber-sky'
                                 )}
@@ -364,57 +373,86 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
           </div>
         </motion.div>
 
-        {/* RIGHT COLUMN: CASUAL THOUGHTS STREAM */}
+        {/* RIGHT COLUMN: REAL CATEGORIES + REAL LOCAL DOWNLOAD ATTACHMENTS */}
         <motion.aside
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0.15 }}
-          className="lg:col-span-3 flex flex-col"
+          transition={{ duration: 0.3, delay: 0.12 }}
+          className="lg:col-span-3 flex flex-col gap-5"
         >
-          <div className="garden-card garden-card-hover rounded-2xl p-5 flex-1 flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-cyber-purple" />
-                <h2 className="text-sm font-semibold text-ink">灵感碎片</h2>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-muted hidden 2xl:inline">
-                  / CASUAL THOUGHTS
-                </span>
+          <div className="garden-card garden-card-hover rounded-2xl p-5 flex-1 flex flex-col justify-between gap-5">
+            {/* Real Categories */}
+            <div>
+              <div className="flex items-center justify-between mb-3.5">
+                <div className="flex items-center gap-2">
+                  <FolderOpen className="h-4 w-4 text-cyber-purple" />
+                  <h2 className="text-sm font-semibold text-ink">分类目录</h2>
+                </div>
+                <Link href="/notes" className="font-mono text-[11px] text-cyber-purple hover:underline">
+                  星图 →
+                </Link>
               </div>
-              <Link
-                href="/thoughts"
-                className="font-mono text-[11px] text-cyber-purple hover:underline"
-              >
-                全部 →
-              </Link>
+
+              <div className="space-y-2">
+                {categories.map((cat) => {
+                  const active = selectedFilter === cat.name;
+                  return (
+                    <button
+                      key={cat.name}
+                      type="button"
+                      onClick={() => toggleFilter(cat.name)}
+                      className={cn(
+                        'w-full flex items-center justify-between rounded-xl border px-3 py-2 text-xs transition-all',
+                        active
+                          ? 'border-cyber-purple bg-cyber-purple/15 text-cyber-purple'
+                          : 'border-[var(--card-border)] bg-surface/45 text-ink hover:border-cyber-cyan/45'
+                      )}
+                    >
+                      <span className="font-medium truncate">{cat.name}</span>
+                      <span className="font-mono text-[10px] text-muted">
+                        {cat.count} 篇 · {cat.totalWords > 1000 ? `${(cat.totalWords / 1000).toFixed(1)}k` : cat.totalWords}字
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="relative space-y-3.5 flex-1 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1px] before:bg-gradient-to-b before:from-cyber-purple/60 before:via-cyber-cyan/30 before:to-transparent">
-              {CASUAL_THOUGHTS.slice(0, 4).map((thought) => (
-                <div key={thought.id} className="relative pl-5 group">
-                  <span className="absolute left-[4px] top-1.5 h-[7px] w-[7px] rounded-full bg-cyber-purple shadow-[0_0_8px_var(--accent-purple-glow)] ring-2 ring-[var(--bg-base)]" />
-                  <div className="rounded-xl border border-[var(--card-border)] bg-surface/45 p-3 transition-colors group-hover:border-cyber-purple/45">
-                    <div className="flex items-center justify-between gap-2 mb-1.5 font-mono text-[10px]">
-                      <span className="text-muted">{thought.timestamp}</span>
-                      <span className="rounded px-1.5 py-0.5 border border-cyber-purple/25 bg-cyber-purple/10 text-cyber-purple">
-                        {thought.mood}
-                      </span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-ink/90 line-clamp-3">
-                      {thought.content}
-                    </p>
+            {/* Real Local Download Attachments */}
+            {downloads.length > 0 && (
+              <div className="border-t border-[var(--card-border)] pt-4">
+                <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">
+                    <Download className="h-3.5 w-3.5 text-cyber-emerald" />
+                    <span>DOWNLOADS // 附件</span>
                   </div>
+                  <span className="font-mono text-[10px] text-muted">{downloads.length}</span>
                 </div>
-              ))}
-            </div>
+                <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                  {downloads.map((file) => (
+                    <a
+                      key={file.href}
+                      href={file.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-[var(--card-border)] bg-surface/40 px-2.5 py-1.5 font-mono text-[10px] text-muted hover:border-cyber-emerald/50 hover:text-cyber-emerald transition-colors"
+                    >
+                      <span className="truncate">{file.name}</span>
+                      <span className="shrink-0 opacity-70">{(file.sizeBytes / 1024).toFixed(1)}KB</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </motion.aside>
       </section>
 
       {/* ==================== BOTTOM DUAL MODULES ==================== */}
       <motion.section
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, delay: 0.2 }}
+        transition={{ duration: 0.3, delay: 0.16 }}
         className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
       >
         <div className="lg:col-span-7">
@@ -428,9 +466,9 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
                 <div className="flex items-center gap-2">
                   <RefreshCw className="h-4 w-4 text-cyber-cyan" />
                   <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">
-                    RECENT SYNC
+                    RECENT POSTS
                   </h2>
-                  <span className="text-xs text-muted">// 最近更新</span>
+                  <span className="text-xs text-muted">// 最近发布</span>
                 </div>
                 <span className="font-mono text-[10px] text-muted">SOURCE/_POSTS</span>
               </div>
@@ -452,7 +490,12 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
                         </span>
                       </div>
                       <p className="truncate font-mono text-[10px] text-muted">
-                        {post.isEncrypted ? 'AES-256-GCM 加密文章' : `${post.wordCount} 字 · ${post.readTime} · ${post.tags.slice(0, 3).map((t) => `#${t}`).join(' ')}`}
+                        {post.isEncrypted
+                          ? 'AES-256-GCM 加密文章'
+                          : `${post.wordCount} 字 · ${post.readTime} · ${post.tags
+                              .slice(0, 3)
+                              .map((t) => `#${t}`)
+                              .join(' ')}`}
                       </p>
                     </div>
                     <span className="shrink-0 font-mono text-[10px] text-muted pt-0.5">
@@ -464,9 +507,9 @@ export function HomeDashboard({ posts, tags, heatmap, stats }: HomeDashboardProp
             </div>
 
             <div className="mt-4 flex items-center justify-between border-t border-[var(--card-border)] pt-3 font-mono text-[10px] text-muted">
-              <span>VAULT STATUS: <strong className="text-cyber-emerald">SYNCED ({posts.length} POSTS)</strong></span>
-              <Link href="/notes" className="text-cyber-cyan hover:underline">
-                查看完整知识星图 →
+              <span>TOTAL: <strong className="text-cyber-emerald">{posts.length} POSTS</strong></span>
+              <Link href="/archive" className="text-cyber-cyan hover:underline">
+                查看完整时间归档 →
               </Link>
             </div>
           </div>

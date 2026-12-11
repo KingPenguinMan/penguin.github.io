@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Palette, Search, Terminal, X } from 'lucide-react';
-import { NAV_ITEMS } from '@/data/mock-garden';
+import { NAV_ITEMS } from '@/lib/site-config';
 import { useAppearance } from '@/components/providers/AppearanceProvider';
 import { cn } from '@/lib/utils';
 
