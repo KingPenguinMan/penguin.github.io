@@ -1,0 +1,474 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   DIGITAL GARDEN // DUAL-THEME CSS VARIABLES & 4-LAYER ENGINE
+   - :root = Minimalist Lab (Light Mode)
+   - .dark = Cyber Obsidian Terminal (Dark Mode)
+   ========================================================================== */
+
+:root {
+  --card-opacity: 0.85;
+
+  /* Light Mode: Minimalist Engineering Lab */
+  --bg-base: #f4f7fa;
+  --grid-dot: rgba(15, 23, 42, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.045);
+
+  --surface-rgb: 255 255 255;
+  --surface-elevated: rgba(255, 255, 255, 0.92);
+  --ink-rgb: 15 23 42;
+  --muted-rgb: 71 85 105;
+
+  --card-border: rgba(15, 23, 42, 0.1);
+  --card-border-hover: rgba(2, 132, 199, 0.45);
+  --card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.09), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+
+  /* Semantic Accents (Light: refined, high-contrast) */
+  --accent-cyan: #0284c7;
+  --accent-sky: #0369a1;
+  --accent-purple: #7c3aed;
+  --accent-amber: #d97706;
+  --accent-emerald: #059669;
+  --accent-cyan-glow: rgba(2, 132, 199, 0.25);
+  --accent-purple-glow: rgba(124, 58, 237, 0.22);
+
+  /* Adaptive scrim for custom background readability */
+  --scrim-bg: rgba(244, 247, 250, 0.48);
+
+  /* Heatmap levels (Light) */
+  --heat-0: rgba(15, 23, 42, 0.06);
+  --heat-1: rgba(16, 185, 129, 0.25);
+  --heat-2: rgba(16, 185, 129, 0.48);
+  --heat-3: rgba(16, 185, 129, 0.74);
+  --heat-4: #059669;
+}
+
+.dark {
+  /* Dark Mode: Cyber Obsidian Terminal */
+  --bg-base: #090d12;
+  --grid-dot: rgba(56, 189, 248, 0.14);
+  --grid-line: rgba(56, 189, 248, 0.045);
+
+  --surface-rgb: 15 22 32;
+  --surface-elevated: rgba(15, 22, 32, 0.92);
+  --ink-rgb: 226 232 240;
+  --muted-rgb: 148 163 184;
+
+  --card-border: rgba(56, 189, 248, 0.16);
+  --card-border-hover: rgba(0, 240, 255, 0.48);
+  --card-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.04) inset;
+
+  /* Semantic Accents (Dark: Cyber Neon) */
+  --accent-cyan: #00f0ff;
+  --accent-sky: #38bdf8;
+  --accent-purple: #a855f7;
+  --accent-amber: #f59e0b;
+  --accent-emerald: #10b981;
+  --accent-cyan-glow: rgba(0, 240, 255, 0.32);
+  --accent-purple-glow: rgba(168, 85, 247, 0.28);
+
+  /* Adaptive scrim for custom background readability */
+  --scrim-bg: rgba(9, 13, 18, 0.52);
+
+  /* Heatmap levels (Dark) */
+  --heat-0: rgba(148, 163, 184, 0.1);
+  --heat-1: rgba(16, 185, 129, 0.24);
+  --heat-2: rgba(16, 185, 129, 0.46);
+  --heat-3: rgba(16, 185, 129, 0.72);
+  --heat-4: #10b981;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: rgb(var(--ink-rgb));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.25);
+    color: inherit;
+  }
+}
+
+/* Layer 0: Engineering Blueprint Grid + Subtle Ambient Aura */
+.garden-layer-base {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 18% 12%, var(--accent-cyan-glow), transparent 42%),
+    radial-gradient(circle at 84% 78%, var(--accent-purple-glow), transparent 46%),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 56px 56px, 56px 56px;
+}
+
+/* Glassmorphic Cyber Card bound dynamically to --card-opacity */
+.garden-card {
+  background-color: rgb(var(--surface-rgb) / var(--card-opacity));
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+.garden-card-hover:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow), 0 0 24px -8px var(--accent-cyan-glow);
+}
+
+/* Glowing Search Bar Gradient Ring */
+.garden-search-ring {
+  position: relative;
+  background: rgb(var(--surface-rgb) / var(--card-opacity));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.garden-search-ring:hover,
+.garden-search-ring:focus-within {
+  border-color: var(--card-border-hover);
+  box-shadow: 0 0 0 1px var(--accent-cyan-glow), 0 0 28px -6px var(--accent-cyan-glow);
+}
+
+/* Custom Range Slider for Appearance Studio */
+input[type='range'].cyber-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.24);
+  outline: none;
+}
+
+input[type='range'].cyber-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  border: 2px solid var(--bg-base);
+  box-shadow: 0 0 10px var(--accent-cyan-glow);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].cyber-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   REAL MARKDOWN PROSE & CYBER TERMINAL CODE BLOCKS (.dg-prose)
+   ========================================================================== */
+.dg-prose {
+  color: rgb(var(--ink-rgb) / 0.92);
+  font-size: 0.96rem;
+  line-height: 1.85;
+  word-break: break-word;
+}
+
+.dg-prose > *:first-child {
+  margin-top: 0;
+}
+
+.dg-prose h1,
+.dg-prose h2,
+.dg-prose h3,
+.dg-prose h4 {
+  color: rgb(var(--ink-rgb));
+  font-weight: 700;
+  scroll-margin-top: 5.5rem;
+  line-height: 1.38;
+}
+
+.dg-prose h1 {
+  font-size: 1.55rem;
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.dg-prose h2 {
+  position: relative;
+  font-size: 1.28rem;
+  margin: 2.2rem 0 0.9rem;
+  padding-left: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.dg-prose h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 3px;
+  height: 1.05em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple));
+  box-shadow: 0 0 10px var(--accent-cyan-glow);
+}
+
+.dg-prose h3 {
+  font-size: 1.08rem;
+  margin: 1.65rem 0 0.65rem;
+  color: var(--accent-sky);
+}
+
+.dg-prose p {
+  margin: 0.9rem 0;
+}
+
+.dg-prose ul,
+.dg-prose ol {
+  margin: 0.9rem 0;
+  padding-left: 1.45rem;
+}
+
+.dg-prose ul {
+  list-style: disc;
+}
+
+.dg-prose ol {
+  list-style: decimal;
+}
+
+.dg-prose li {
+  margin: 0.35rem 0;
+}
+
+.dg-prose li::marker {
+  color: var(--accent-cyan);
+}
+
+.dg-prose a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(56, 189, 248, 0.45);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.dg-prose a:hover {
+  border-bottom-color: var(--accent-cyan);
+  opacity: 0.9;
+}
+
+.dg-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-left: 3px solid var(--accent-amber);
+  background: rgba(245, 158, 11, 0.08);
+  color: rgb(var(--ink-rgb) / 0.88);
+}
+
+.dg-prose blockquote p:first-child {
+  margin-top: 0;
+}
+
+.dg-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.dg-prose hr {
+  margin: 1.8rem 0;
+  border: 0;
+  border-top: 1px solid var(--card-border);
+}
+
+.dg-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4rem auto;
+  border-radius: 0.85rem;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.35);
+}
+
+.dg-prose :not(pre) > code {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.84em;
+  padding: 0.14em 0.42em;
+  border-radius: 0.4rem;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: var(--accent-cyan);
+}
+
+.dg-prose table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  border: 1px solid var(--card-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+
+.dg-prose th,
+.dg-prose td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--card-border);
+  text-align: left;
+}
+
+.dg-prose th {
+  background: rgba(56, 189, 248, 0.1);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.78rem;
+  color: rgb(var(--ink-rgb));
+}
+
+/* Terminal Code Block Container */
+.dg-code-block {
+  margin: 1.25rem 0;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: #070b12;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+.dg-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.9rem;
+  background: #0c1320;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+}
+
+.dg-code-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dg-code-dots span:nth-child(1) {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(244, 63, 94, 0.75);
+}
+
+.dg-code-dots span:nth-child(2) {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.75);
+}
+
+.dg-code-dots span:nth-child(3) {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.75);
+}
+
+.dg-code-lang {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.26);
+}
+
+.dg-code-copy {
+  cursor: pointer;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.2s ease;
+}
+
+.dg-code-copy:hover {
+  border-color: rgba(0, 240, 255, 0.55);
+  color: #00f0ff;
+}
+
+.dg-code-copy.is-copied {
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #10b981;
+}
+
+.dg-code-block pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.82rem;
+  line-height: 1.68;
+  color: #e2e8f0;
+}
+
+/* Highlight.js Cyber Dark Syntax Palette */
+.hljs-comment,
+.hljs-quote { color: #64748b; font-style: italic; }
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst { color: #c084fc; }
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp { color: #34d399; }
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attr { color: #fbbf24; }
+.hljs-title,
+.hljs-section,
+.hljs-function,
+.hljs-name { color: #38bdf8; }
+.hljs-built_in,
+.hljs-type,
+.hljs-class .hljs-title { color: #00f0ff; }
+.hljs-meta { color: #f472b6; }

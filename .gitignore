@@ -29,3 +29,9 @@ _multiconfig.yml
 # Obsidian local state and plugin packages
 .obsidian/
 source/_posts/.obsidian/
+
+# Next.js Digital Garden build artifacts
+digital-garden/.next/
+digital-garden/out/
+digital-garden/next-env.d.ts
+*.tsbuildinfo

@@ -1,4 +1,4 @@
-name: Deploy Hexo Blog
+name: Deploy Digital Garden
 
 on:
   push:
@@ -26,19 +26,20 @@ jobs:
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: digital-garden/package-lock.json
 
-      - name: Install dependencies
+      - name: Install Digital Garden dependencies
+        working-directory: digital-garden
         run: npm ci
 
-      - name: Build site
-        run: |
-          npm run clean
-          npm run build
+      - name: Build static Digital Garden site
+        working-directory: digital-garden
+        run: npm run build
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
+          publish_dir: ./digital-garden/out
           publish_branch: gh-pages
           cname: 128374.xyz
